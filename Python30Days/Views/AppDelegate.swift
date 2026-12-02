@@ -19,15 +19,18 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     private func showRequestedReportScreenIfNeeded() {
         guard let navigation = window?.rootViewController as? UINavigationController,
               let argument = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("--report-screen=") }) else { return }
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
         let screen = String(argument.dropFirst("--report-screen=".count))
         switch screen {
         case "lessons":
-            navigation.pushViewController(LessonsViewController(), animated: false)
+            navigation.pushViewController(storyboard.instantiateViewController(withIdentifier: "LessonsViewController"), animated: false)
         case "achievements":
-            navigation.pushViewController(AchievementsViewController(), animated: false)
+            navigation.pushViewController(storyboard.instantiateViewController(withIdentifier: "AchievementsViewController"), animated: false)
         case "lesson":
             guard let lesson = CourseRepository.shared.loadLessons().first(where: { $0.id == 3 }) else { return }
-            navigation.pushViewController(LessonViewController(lesson: lesson), animated: false)
+            guard let lessonScreen = storyboard.instantiateViewController(withIdentifier: "LessonViewController") as? LessonViewController else { return }
+            lessonScreen.lesson = lesson
+            navigation.pushViewController(lessonScreen, animated: false)
         default:
             break
         }

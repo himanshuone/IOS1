@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NAV-ROOT">
+<?xml version='1.0' encoding='utf-8'?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NAV">
     <device id="retina6_12" orientation="portrait" appearance="light" />
     <dependencies>
         <deployment identifier="iOS" />
@@ -8,27 +8,729 @@
         <capability name="System colors in document resources" minToolsVersion="11.0" />
     </dependencies>
     <scenes>
-        <scene sceneID="SCENE-NAV">
+        <scene sceneID="scene-nav">
             <objects>
-                <navigationController id="NAV-ROOT" sceneMemberID="viewController">
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NAV-BAR"><rect key="frame" x="0.0" y="0.0" width="393" height="44"/><autoresizingMask key="autoresizingMask"/><color key="barTintColor" systemColor="systemBackgroundColor"/><textAttributes key="titleTextAttributes"><fontDescription key="fontDescription" type="system" pointSize="17"/></textAttributes></navigationBar>
-                    <connections><segue destination="DASHBOARD" kind="relationship" relationship="rootViewController" id="ROOT-SEGUE"/></connections>
+                <navigationController id="NAV" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NAV-BAR">
+                        <rect key="frame" x="0" y="0" width="393" height="44" />
+                        <autoresizingMask key="autoresizingMask" />
+                        <color key="barTintColor" systemColor="systemBackgroundColor" />
+                    </navigationBar>
+                    <connections>
+                        <segue destination="DASH" kind="relationship" relationship="rootViewController" id="ROOT-SEGUE" />
+                    </connections>
                 </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="FIRST-NAV" sceneMemberID="firstResponder"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FIRST-NAV" sceneMemberID="firstResponder" />
             </objects>
         </scene>
-        <scene sceneID="SCENE-DASH">
+        <scene sceneID="scene-1">
             <objects>
-                <viewController id="DASHBOARD" customClass="DashboardViewController" customModule="Python30Days" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="DASH-VIEW">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/><autoresizingMask key="autoresizingMask"/><viewLayoutGuide key="safeArea" id="DASH-SAFE"/>
-                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                <viewController storyboardIdentifier="DashboardViewController" id="DASH" customClass="DashboardViewController" customModule="Python30Days" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rootview-2">
+                        <rect key="frame" x="0" y="0" width="393" height="852" />
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                        <viewLayoutGuide key="safeArea" id="safe-3" />
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor" />
+                        <subviews>
+                            <scrollView clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="scroll-6">
+                                <rect key="frame" x="0" y="0" width="393" height="800" />
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="content-scroll-6">
+                                        <rect key="frame" x="0" y="0" width="393" height="800" />
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="stack-scroll-6" layoutMarginsRelativeArrangement="YES" layoutMargins="{20,20,20,20}">
+                                                <rect key="frame" x="20" y="20" width="353" height="600" />
+                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Your next small win starts here." textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-GREETING">
+                                                        <rect key="frame" x="0" y="0" width="353" height="68" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="26" />
+                                                        <color key="textColor" systemColor="labelColor" />
+                                                    </label>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-STATS">
+                                                        <rect key="frame" x="0" y="0" width="353" height="80" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="⭐  0 points" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-POINTS">
+                                                                <rect key="frame" x="16" y="20" width="150" height="40" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="🔥  0 day streak" textAlignment="right" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-STREAK">
+                                                                <rect key="frame" x="176" y="20" width="161" height="40" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints>
+                                                            <constraint firstItem="DASH-POINTS" firstAttribute="width" secondItem="DASH-STREAK" secondAttribute="width" multiplier="1" id="c-26" />
+                                                        </constraints>
+                                                        <constraints>
+                                                            <constraint firstItem="DASH-POINTS" firstAttribute="leading" secondItem="DASH-STATS" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-20" />
+                                                            <constraint firstItem="DASH-POINTS" firstAttribute="top" secondItem="DASH-STATS" secondAttribute="top" relation="equal" multiplier="1" constant="16" id="c-21" />
+                                                            <constraint firstItem="DASH-POINTS" firstAttribute="bottom" secondItem="DASH-STATS" secondAttribute="bottom" relation="equal" multiplier="1" constant="-16" id="c-22" />
+                                                            <constraint firstItem="DASH-STREAK" firstAttribute="trailing" secondItem="DASH-STATS" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-23" />
+                                                            <constraint firstItem="DASH-STREAK" firstAttribute="top" secondItem="DASH-STATS" secondAttribute="top" relation="equal" multiplier="1" constant="16" id="c-24" />
+                                                            <constraint firstItem="DASH-STREAK" firstAttribute="bottom" secondItem="DASH-STATS" secondAttribute="bottom" relation="equal" multiplier="1" constant="-16" id="c-25" />
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-COURSE">
+                                                        <rect key="frame" x="0" y="0" width="353" height="180" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-COURSE-STACK">
+                                                                <rect key="frame" x="16" y="16" width="321" height="148" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="30-day course" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-COURSE-TITLE">
+                                                                        <rect key="frame" x="0" y="0" width="321" height="26" />
+                                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="18" />
+                                                                        <color key="textColor" systemColor="labelColor" />
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Level 1 · 0 of 30 lessons completed" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-PROGRESS">
+                                                                        <rect key="frame" x="0" y="0" width="321" height="24" />
+                                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                        <fontDescription key="fontDescription" type="system" weight="regular" pointSize="15" />
+                                                                        <color key="textColor" systemColor="labelColor" />
+                                                                    </label>
+                                                                    <progressView opaque="NO" contentMode="scaleToFill" progress="0.0" progressViewStyle="default" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-BAR">
+                                                                        <rect key="frame" x="0" y="0" width="321" height="8" />
+                                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                    </progressView>
+                                                                    <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-CONTINUE">
+                                                                        <rect key="frame" x="0" y="0" width="300" height="50" />
+                                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                        <state key="normal" title="Continue learning">
+                                                                            <color key="titleColor" systemColor="systemGreenColor" />
+                                                                        </state>
+                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16" />
+                                                                        <connections>
+                                                                            <segue destination="LESSONS" kind="show" identifier="showLessons" id="segue-46" />
+                                                                        </connections>
+                                                                    </button>
+                                                                </subviews>
+                                                                <constraints />
+                                                            </stackView>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="DASH-COURSE-STACK" firstAttribute="top" secondItem="DASH-COURSE" secondAttribute="top" relation="equal" multiplier="1" constant="16" id="c-28" />
+                                                            <constraint firstItem="DASH-COURSE-STACK" firstAttribute="leading" secondItem="DASH-COURSE" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-29" />
+                                                            <constraint firstItem="DASH-COURSE-STACK" firstAttribute="trailing" secondItem="DASH-COURSE" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-30" />
+                                                            <constraint firstItem="DASH-COURSE-STACK" firstAttribute="bottom" secondItem="DASH-COURSE" secondAttribute="bottom" relation="equal" multiplier="1" constant="-16" id="c-31" />
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-QUOTE">
+                                                        <rect key="frame" x="0" y="0" width="353" height="84" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="A little learning every day adds up." textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-QUOTE-LABEL">
+                                                                <rect key="frame" x="16" y="14" width="321" height="56" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="regular" pointSize="14" />
+                                                                <color key="textColor" systemColor="secondaryLabelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="DASH-QUOTE-LABEL" firstAttribute="top" secondItem="DASH-QUOTE" secondAttribute="top" relation="equal" multiplier="1" constant="14" id="c-33" />
+                                                            <constraint firstItem="DASH-QUOTE-LABEL" firstAttribute="leading" secondItem="DASH-QUOTE" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-34" />
+                                                            <constraint firstItem="DASH-QUOTE-LABEL" firstAttribute="trailing" secondItem="DASH-QUOTE" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-35" />
+                                                            <constraint firstItem="DASH-QUOTE-LABEL" firstAttribute="bottom" secondItem="DASH-QUOTE" secondAttribute="bottom" relation="equal" multiplier="1" constant="-14" id="c-36" />
+                                                        </constraints>
+                                                    </view>
+                                                    <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="DASH-BROWSE">
+                                                        <rect key="frame" x="0" y="0" width="300" height="50" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <state key="normal" title="Browse all lessons">
+                                                            <color key="titleColor" systemColor="systemGreenColor" />
+                                                        </state>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16" />
+                                                        <connections>
+                                                            <segue destination="LESSONS" kind="show" identifier="showLessons" id="segue-47" />
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="DASH-STATS" firstAttribute="height" constant="80" id="c-27" />
+                                                    <constraint firstItem="DASH-COURSE" firstAttribute="height" constant="188" id="c-32" />
+                                                    <constraint firstItem="DASH-QUOTE" firstAttribute="height" constant="84" id="c-37" />
+                                                    <constraint firstItem="DASH-BROWSE" firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="c-38" />
+                                                </constraints>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints />
+                                        <constraints>
+                                            <constraint firstItem="stack-scroll-6" firstAttribute="top" secondItem="content-scroll-6" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-16" />
+                                            <constraint firstItem="stack-scroll-6" firstAttribute="leading" secondItem="content-scroll-6" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-17" />
+                                            <constraint firstItem="stack-scroll-6" firstAttribute="trailing" secondItem="content-scroll-6" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-18" />
+                                            <constraint firstItem="stack-scroll-6" firstAttribute="bottom" secondItem="content-scroll-6" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-19" />
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints />
+                                <constraints>
+                                    <constraint firstItem="content-scroll-6" firstAttribute="top" secondItem="scroll-6" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-11" />
+                                    <constraint firstItem="content-scroll-6" firstAttribute="leading" secondItem="scroll-6" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-12" />
+                                    <constraint firstItem="content-scroll-6" firstAttribute="trailing" secondItem="scroll-6" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-13" />
+                                    <constraint firstItem="content-scroll-6" firstAttribute="bottom" secondItem="scroll-6" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-14" />
+                                    <constraint firstItem="content-scroll-6" firstAttribute="width" secondItem="scroll-6" secondAttribute="width" relation="equal" multiplier="1" constant="0" id="c-15" />
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <constraints />
+                        <constraints>
+                            <constraint firstItem="scroll-6" firstAttribute="top" secondItem="safe-3" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-7" />
+                            <constraint firstItem="scroll-6" firstAttribute="leading" secondItem="rootview-2" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-8" />
+                            <constraint firstItem="scroll-6" firstAttribute="trailing" secondItem="rootview-2" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-9" />
+                            <constraint firstItem="scroll-6" firstAttribute="bottom" secondItem="rootview-2" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-10" />
+                        </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Python in 30 Days" id="DASH-NAVITEM"/>
+                    <navigationItem key="navigationItem" title="Python in 30 Days" id="navitem-4">
+                        <barButtonItem key="rightBarButtonItem" title="Awards" id="DASH-AWARDS">
+                            <connections>
+                                <segue destination="AWARDS" kind="show" identifier="showAwards" id="segue-39" />
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections />
+                    <connections>
+                        <outlet property="progressLabel" destination="DASH-PROGRESS" id="out-40" />
+                        <outlet property="pointsLabel" destination="DASH-POINTS" id="out-41" />
+                        <outlet property="streakLabel" destination="DASH-STREAK" id="out-42" />
+                        <outlet property="progressBar" destination="DASH-BAR" id="out-43" />
+                        <outlet property="quoteLabel" destination="DASH-QUOTE-LABEL" id="out-44" />
+                        <segue destination="LESSONS" kind="show" identifier="showLessons" id="segue-45" />
+                    </connections>
                 </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="FIRST-DASH" sceneMemberID="firstResponder"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-5" sceneMemberID="firstResponder" />
+            </objects>
+        </scene>
+        <scene sceneID="scene-48">
+            <objects>
+                <tableViewController storyboardIdentifier="LessonsViewController" id="LESSONS" customClass="LessonsViewController" customModule="Python30Days" customModuleProvider="target" sceneMemberID="viewController" modalPresentationStyle="fullScreen">
+                    <tableView key="view" style="plain" dataMode="prototypes" separatorStyle="none" rowHeight="92" estimatedRowHeight="92" sectionHeaderHeight="28" sectionFooterHeight="28" id="table-49">
+                        <rect key="frame" x="0" y="0" width="393" height="852" />
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor" />
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" reuseIdentifier="LessonCell" rowHeight="92" id="CELL" customClass="LessonCell" customModule="Python30Days" customModuleProvider="target" style="default">
+                                <rect key="frame" x="0" y="0" width="393" height="92" />
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                <tableViewCellContentView key="contentView" opaque="NO" multipleTouchEnabled="YES" contentMode="center" id="cellcontent-50">
+                                    <rect key="frame" x="0" y="0" width="393" height="92" />
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-CARD">
+                                            <rect key="frame" x="16" y="5" width="361" height="82" />
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                            <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Day 1 · Getting Started" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-TITLE">
+                                                    <rect key="frame" x="16" y="12" width="329" height="24" />
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="16" />
+                                                    <color key="textColor" systemColor="labelColor" />
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Start your Python journey" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-DETAIL">
+                                                    <rect key="frame" x="16" y="40" width="329" height="18" />
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                    <fontDescription key="fontDescription" type="system" weight="regular" pointSize="13" />
+                                                    <color key="textColor" systemColor="secondaryLabelColor" />
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="• Ready to learn" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CELL-STATUS">
+                                                    <rect key="frame" x="16" y="62" width="329" height="18" />
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="13" />
+                                                    <color key="textColor" systemColor="secondaryLabelColor" />
+                                                </label>
+                                            </subviews>
+                                            <constraints />
+                                            <constraints>
+                                                <constraint firstItem="CELL-TITLE" firstAttribute="top" secondItem="CELL-CARD" secondAttribute="top" relation="equal" multiplier="1" constant="12" id="c-51" />
+                                                <constraint firstItem="CELL-TITLE" firstAttribute="leading" secondItem="CELL-CARD" secondAttribute="leading" relation="equal" multiplier="1" constant="14" id="c-52" />
+                                                <constraint firstItem="CELL-TITLE" firstAttribute="trailing" secondItem="CELL-CARD" secondAttribute="trailing" relation="equal" multiplier="1" constant="-14" id="c-53" />
+                                                <constraint firstItem="CELL-DETAIL" firstAttribute="top" secondItem="CELL-TITLE" secondAttribute="bottom" relation="equal" multiplier="1" constant="4" id="c-54" />
+                                                <constraint firstItem="CELL-DETAIL" firstAttribute="leading" secondItem="CELL-CARD" secondAttribute="leading" relation="equal" multiplier="1" constant="14" id="c-55" />
+                                                <constraint firstItem="CELL-DETAIL" firstAttribute="trailing" secondItem="CELL-CARD" secondAttribute="trailing" relation="equal" multiplier="1" constant="-14" id="c-56" />
+                                                <constraint firstItem="CELL-STATUS" firstAttribute="top" secondItem="CELL-DETAIL" secondAttribute="bottom" relation="equal" multiplier="1" constant="3" id="c-57" />
+                                                <constraint firstItem="CELL-STATUS" firstAttribute="leading" secondItem="CELL-CARD" secondAttribute="leading" relation="equal" multiplier="1" constant="14" id="c-58" />
+                                                <constraint firstItem="CELL-STATUS" firstAttribute="trailing" secondItem="CELL-CARD" secondAttribute="trailing" relation="equal" multiplier="1" constant="-14" id="c-59" />
+                                                <constraint firstItem="CELL-STATUS" firstAttribute="bottom" secondItem="CELL-CARD" secondAttribute="bottom" relation="equal" multiplier="1" constant="-10" id="c-60" />
+                                            </constraints>
+                                        </view>
+                                    </subviews>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="titleLabel" destination="CELL-TITLE" id="out-61" />
+                                    <outlet property="detailLabel" destination="CELL-DETAIL" id="out-62" />
+                                    <outlet property="statusLabel" destination="CELL-STATUS" id="out-63" />
+                                    <segue destination="DETAIL" kind="show" identifier="showLesson" id="segue-64" />
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Lessons" id="navitem-65" />
+                    <connections />
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-66" sceneMemberID="firstResponder" />
+            </objects>
+        </scene>
+        <scene sceneID="scene-67">
+            <objects>
+                <viewController storyboardIdentifier="LessonViewController" id="DETAIL" customClass="LessonViewController" customModule="Python30Days" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rootview-68">
+                        <rect key="frame" x="0" y="0" width="393" height="852" />
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                        <viewLayoutGuide key="safeArea" id="safe-69" />
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor" />
+                        <subviews>
+                            <scrollView clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="scroll-72">
+                                <rect key="frame" x="0" y="0" width="393" height="800" />
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="content-scroll-72">
+                                        <rect key="frame" x="0" y="0" width="393" height="800" />
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="stack-scroll-72" layoutMarginsRelativeArrangement="YES" layoutMargins="{20,20,20,20}">
+                                                <rect key="frame" x="20" y="20" width="353" height="600" />
+                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Day 1 · Getting Started" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-TITLE">
+                                                        <rect key="frame" x="0" y="0" width="353" height="56" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="25" />
+                                                        <color key="textColor" systemColor="labelColor" />
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Start your Python journey" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-SUMMARY">
+                                                        <rect key="frame" x="0" y="0" width="353" height="48" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="16" />
+                                                        <color key="textColor" systemColor="secondaryLabelColor" />
+                                                    </label>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-CARD">
+                                                        <rect key="frame" x="0" y="0" width="353" height="150" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Python is a popular programming language." textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-CONTENT">
+                                                                <rect key="frame" x="16" y="16" width="321" height="118" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="regular" pointSize="14" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="DETAIL-CONTENT" firstAttribute="top" secondItem="DETAIL-CARD" secondAttribute="top" relation="equal" multiplier="1" constant="16" id="c-86" />
+                                                            <constraint firstItem="DETAIL-CONTENT" firstAttribute="leading" secondItem="DETAIL-CARD" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-87" />
+                                                            <constraint firstItem="DETAIL-CONTENT" firstAttribute="trailing" secondItem="DETAIL-CARD" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-88" />
+                                                            <constraint firstItem="DETAIL-CONTENT" firstAttribute="bottom" secondItem="DETAIL-CARD" secondAttribute="bottom" relation="equal" multiplier="1" constant="-16" id="c-89" />
+                                                        </constraints>
+                                                    </view>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Quick check" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-QUICK">
+                                                        <rect key="frame" x="0" y="0" width="353" height="30" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="20" />
+                                                        <color key="textColor" systemColor="labelColor" />
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="What is Python?" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-QUESTION">
+                                                        <rect key="frame" x="0" y="0" width="353" height="50" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="16" />
+                                                        <color key="textColor" systemColor="labelColor" />
+                                                    </label>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-OPTIONS">
+                                                        <rect key="frame" x="0" y="0" width="353" height="224" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <subviews>
+                                                            <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="ANSWER-0" tag="0">
+                                                                <rect key="frame" x="0" y="0" width="300" height="50" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <state key="normal" title="Answer 1">
+                                                                    <color key="titleColor" systemColor="systemGreenColor" />
+                                                                </state>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16" />
+                                                                <connections>
+                                                                    <action selector="selectAnswer:" destination="DETAIL" eventType="touchUpInside" id="action-104" />
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="ANSWER-1" tag="1">
+                                                                <rect key="frame" x="0" y="0" width="300" height="50" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <state key="normal" title="Answer 2">
+                                                                    <color key="titleColor" systemColor="systemGreenColor" />
+                                                                </state>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16" />
+                                                                <connections>
+                                                                    <action selector="selectAnswer:" destination="DETAIL" eventType="touchUpInside" id="action-105" />
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="ANSWER-2" tag="2">
+                                                                <rect key="frame" x="0" y="0" width="300" height="50" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <state key="normal" title="Answer 3">
+                                                                    <color key="titleColor" systemColor="systemGreenColor" />
+                                                                </state>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16" />
+                                                                <connections>
+                                                                    <action selector="selectAnswer:" destination="DETAIL" eventType="touchUpInside" id="action-106" />
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="ANSWER-3" tag="3">
+                                                                <rect key="frame" x="0" y="0" width="300" height="50" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <state key="normal" title="Answer 4">
+                                                                    <color key="titleColor" systemColor="systemGreenColor" />
+                                                                </state>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16" />
+                                                                <connections>
+                                                                    <action selector="selectAnswer:" destination="DETAIL" eventType="touchUpInside" id="action-107" />
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                        <constraints>
+                                                            <constraint firstItem="ANSWER-0" firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="c-90" />
+                                                            <constraint firstItem="ANSWER-1" firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="c-91" />
+                                                            <constraint firstItem="ANSWER-2" firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="c-92" />
+                                                            <constraint firstItem="ANSWER-3" firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="c-93" />
+                                                        </constraints>
+                                                    </stackView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Choose an answer to check your understanding." textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-FEEDBACK">
+                                                        <rect key="frame" x="0" y="0" width="353" height="52" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <fontDescription key="fontDescription" type="system" weight="regular" pointSize="14" />
+                                                        <color key="textColor" systemColor="secondaryLabelColor" />
+                                                    </label>
+                                                    <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="DETAIL-CHECK">
+                                                        <rect key="frame" x="0" y="0" width="300" height="50" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <state key="normal" title="Check answer">
+                                                            <color key="titleColor" systemColor="systemGreenColor" />
+                                                        </state>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16" />
+                                                        <connections>
+                                                            <action selector="checkAnswer:" destination="DETAIL" eventType="touchUpInside" id="action-108" />
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="DETAIL-CHECK" firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="c-94" />
+                                                </constraints>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints />
+                                        <constraints>
+                                            <constraint firstItem="stack-scroll-72" firstAttribute="top" secondItem="content-scroll-72" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-82" />
+                                            <constraint firstItem="stack-scroll-72" firstAttribute="leading" secondItem="content-scroll-72" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-83" />
+                                            <constraint firstItem="stack-scroll-72" firstAttribute="trailing" secondItem="content-scroll-72" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-84" />
+                                            <constraint firstItem="stack-scroll-72" firstAttribute="bottom" secondItem="content-scroll-72" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-85" />
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints />
+                                <constraints>
+                                    <constraint firstItem="content-scroll-72" firstAttribute="top" secondItem="scroll-72" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-77" />
+                                    <constraint firstItem="content-scroll-72" firstAttribute="leading" secondItem="scroll-72" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-78" />
+                                    <constraint firstItem="content-scroll-72" firstAttribute="trailing" secondItem="scroll-72" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-79" />
+                                    <constraint firstItem="content-scroll-72" firstAttribute="bottom" secondItem="scroll-72" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-80" />
+                                    <constraint firstItem="content-scroll-72" firstAttribute="width" secondItem="scroll-72" secondAttribute="width" relation="equal" multiplier="1" constant="0" id="c-81" />
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <constraints />
+                        <constraints>
+                            <constraint firstItem="scroll-72" firstAttribute="top" secondItem="safe-69" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-73" />
+                            <constraint firstItem="scroll-72" firstAttribute="leading" secondItem="rootview-68" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-74" />
+                            <constraint firstItem="scroll-72" firstAttribute="trailing" secondItem="rootview-68" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-75" />
+                            <constraint firstItem="scroll-72" firstAttribute="bottom" secondItem="rootview-68" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-76" />
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Lesson" id="navitem-70" />
+                    <connections />
+                    <connections>
+                        <outlet property="titleLabel" destination="DETAIL-TITLE" id="out-95" />
+                        <outlet property="summaryLabel" destination="DETAIL-SUMMARY" id="out-96" />
+                        <outlet property="contentLabel" destination="DETAIL-CONTENT" id="out-97" />
+                        <outlet property="questionLabel" destination="DETAIL-QUESTION" id="out-98" />
+                        <outlet property="feedbackLabel" destination="DETAIL-FEEDBACK" id="out-99" />
+                        <outletCollection property="answerButtons" destination="ANSWER-0" id="out-100" />
+                        <outletCollection property="answerButtons" destination="ANSWER-1" id="out-101" />
+                        <outletCollection property="answerButtons" destination="ANSWER-2" id="out-102" />
+                        <outletCollection property="answerButtons" destination="ANSWER-3" id="out-103" />
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-71" sceneMemberID="firstResponder" />
+            </objects>
+        </scene>
+        <scene sceneID="scene-109">
+            <objects>
+                <viewController storyboardIdentifier="AchievementsViewController" id="AWARDS" customClass="AchievementsViewController" customModule="Python30Days" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rootview-110">
+                        <rect key="frame" x="0" y="0" width="393" height="852" />
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                        <viewLayoutGuide key="safeArea" id="safe-111" />
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor" />
+                        <subviews>
+                            <scrollView clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="scroll-114">
+                                <rect key="frame" x="0" y="0" width="393" height="800" />
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="content-scroll-114">
+                                        <rect key="frame" x="0" y="0" width="393" height="800" />
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="stack-scroll-114" layoutMarginsRelativeArrangement="YES" layoutMargins="{20,20,20,20}">
+                                                <rect key="frame" x="20" y="20" width="353" height="600" />
+                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                <subviews>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-SUMMARY">
+                                                        <rect key="frame" x="0" y="0" width="353" height="145" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Level 1" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-LEVEL">
+                                                                <rect key="frame" x="16" y="12" width="321" height="26" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="24" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="⭐  0 points" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-POINTS">
+                                                                <rect key="frame" x="16" y="41" width="321" height="26" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="16" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="🔥  0-day streak" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-STREAK">
+                                                                <rect key="frame" x="16" y="70" width="321" height="26" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="16" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="0 of 30 lessons complete" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-COMPLETE">
+                                                                <rect key="frame" x="16" y="99" width="321" height="26" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="regular" pointSize="14" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-LEVEL" firstAttribute="leading" secondItem="AWARDS-SUMMARY" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-128" />
+                                                            <constraint firstItem="AWARDS-LEVEL" firstAttribute="trailing" secondItem="AWARDS-SUMMARY" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-129" />
+                                                            <constraint firstItem="AWARDS-LEVEL" firstAttribute="top" secondItem="AWARDS-SUMMARY" secondAttribute="top" relation="equal" multiplier="1" constant="12" id="c-130" />
+                                                        </constraints>
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-POINTS" firstAttribute="leading" secondItem="AWARDS-SUMMARY" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-131" />
+                                                            <constraint firstItem="AWARDS-POINTS" firstAttribute="trailing" secondItem="AWARDS-SUMMARY" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-132" />
+                                                            <constraint firstItem="AWARDS-POINTS" firstAttribute="top" secondItem="AWARDS-SUMMARY" secondAttribute="top" relation="equal" multiplier="1" constant="41" id="c-133" />
+                                                        </constraints>
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-STREAK" firstAttribute="leading" secondItem="AWARDS-SUMMARY" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-134" />
+                                                            <constraint firstItem="AWARDS-STREAK" firstAttribute="trailing" secondItem="AWARDS-SUMMARY" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-135" />
+                                                            <constraint firstItem="AWARDS-STREAK" firstAttribute="top" secondItem="AWARDS-SUMMARY" secondAttribute="top" relation="equal" multiplier="1" constant="70" id="c-136" />
+                                                        </constraints>
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-COMPLETE" firstAttribute="leading" secondItem="AWARDS-SUMMARY" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-137" />
+                                                            <constraint firstItem="AWARDS-COMPLETE" firstAttribute="trailing" secondItem="AWARDS-SUMMARY" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-138" />
+                                                            <constraint firstItem="AWARDS-COMPLETE" firstAttribute="top" secondItem="AWARDS-SUMMARY" secondAttribute="top" relation="equal" multiplier="1" constant="99" id="c-139" />
+                                                        </constraints>
+                                                    </view>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Badges" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-HEADING">
+                                                        <rect key="frame" x="0" y="0" width="353" height="32" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="21" />
+                                                        <color key="textColor" systemColor="labelColor" />
+                                                    </label>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-FIRST-card">
+                                                        <rect key="frame" x="0" y="0" width="353" height="78" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="2" text="🔒  First Steps&#10;Complete 1 lesson" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-FIRST">
+                                                                <rect key="frame" x="16" y="14" width="321" height="50" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-FIRST" firstAttribute="top" secondItem="AWARDS-FIRST-card" secondAttribute="top" relation="equal" multiplier="1" constant="14" id="c-141" />
+                                                            <constraint firstItem="AWARDS-FIRST" firstAttribute="leading" secondItem="AWARDS-FIRST-card" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-142" />
+                                                            <constraint firstItem="AWARDS-FIRST" firstAttribute="trailing" secondItem="AWARDS-FIRST-card" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-143" />
+                                                            <constraint firstItem="AWARDS-FIRST" firstAttribute="bottom" secondItem="AWARDS-FIRST-card" secondAttribute="bottom" relation="equal" multiplier="1" constant="-14" id="c-144" />
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-WEEK-card">
+                                                        <rect key="frame" x="0" y="0" width="353" height="78" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="2" text="🔒  Week One&#10;Complete 7 lessons" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-WEEK">
+                                                                <rect key="frame" x="16" y="14" width="321" height="50" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-WEEK" firstAttribute="top" secondItem="AWARDS-WEEK-card" secondAttribute="top" relation="equal" multiplier="1" constant="14" id="c-146" />
+                                                            <constraint firstItem="AWARDS-WEEK" firstAttribute="leading" secondItem="AWARDS-WEEK-card" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-147" />
+                                                            <constraint firstItem="AWARDS-WEEK" firstAttribute="trailing" secondItem="AWARDS-WEEK-card" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-148" />
+                                                            <constraint firstItem="AWARDS-WEEK" firstAttribute="bottom" secondItem="AWARDS-WEEK-card" secondAttribute="bottom" relation="equal" multiplier="1" constant="-14" id="c-149" />
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-HALFWAY-card">
+                                                        <rect key="frame" x="0" y="0" width="353" height="78" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="2" text="🔒  Halfway Hero&#10;Complete 15 lessons" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-HALFWAY">
+                                                                <rect key="frame" x="16" y="14" width="321" height="50" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-HALFWAY" firstAttribute="top" secondItem="AWARDS-HALFWAY-card" secondAttribute="top" relation="equal" multiplier="1" constant="14" id="c-151" />
+                                                            <constraint firstItem="AWARDS-HALFWAY" firstAttribute="leading" secondItem="AWARDS-HALFWAY-card" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-152" />
+                                                            <constraint firstItem="AWARDS-HALFWAY" firstAttribute="trailing" secondItem="AWARDS-HALFWAY-card" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-153" />
+                                                            <constraint firstItem="AWARDS-HALFWAY" firstAttribute="bottom" secondItem="AWARDS-HALFWAY-card" secondAttribute="bottom" relation="equal" multiplier="1" constant="-14" id="c-154" />
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-GRADUATE-card">
+                                                        <rect key="frame" x="0" y="0" width="353" height="78" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="2" text="🔒  Python Graduate&#10;Complete 30 lessons" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-GRADUATE">
+                                                                <rect key="frame" x="16" y="14" width="321" height="50" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-GRADUATE" firstAttribute="top" secondItem="AWARDS-GRADUATE-card" secondAttribute="top" relation="equal" multiplier="1" constant="14" id="c-156" />
+                                                            <constraint firstItem="AWARDS-GRADUATE" firstAttribute="leading" secondItem="AWARDS-GRADUATE-card" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-157" />
+                                                            <constraint firstItem="AWARDS-GRADUATE" firstAttribute="trailing" secondItem="AWARDS-GRADUATE-card" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-158" />
+                                                            <constraint firstItem="AWARDS-GRADUATE" firstAttribute="bottom" secondItem="AWARDS-GRADUATE-card" secondAttribute="bottom" relation="equal" multiplier="1" constant="-14" id="c-159" />
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-LEVELS">
+                                                        <rect key="frame" x="0" y="0" width="353" height="124" />
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor" />
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" numberOfLines="0" text="Levels&#10;Level 1: 0 points  ·  Level 2: 100 points&#10;Level 3: 200 points and onward" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AWARDS-LEVEL-TEXT">
+                                                                <rect key="frame" x="16" y="14" width="321" height="96" />
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+                                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="14" />
+                                                                <color key="textColor" systemColor="labelColor" />
+                                                            </label>
+                                                        </subviews>
+                                                        <constraints />
+                                                        <constraints>
+                                                            <constraint firstItem="AWARDS-LEVEL-TEXT" firstAttribute="top" secondItem="AWARDS-LEVELS" secondAttribute="top" relation="equal" multiplier="1" constant="14" id="c-161" />
+                                                            <constraint firstItem="AWARDS-LEVEL-TEXT" firstAttribute="leading" secondItem="AWARDS-LEVELS" secondAttribute="leading" relation="equal" multiplier="1" constant="16" id="c-162" />
+                                                            <constraint firstItem="AWARDS-LEVEL-TEXT" firstAttribute="trailing" secondItem="AWARDS-LEVELS" secondAttribute="trailing" relation="equal" multiplier="1" constant="-16" id="c-163" />
+                                                            <constraint firstItem="AWARDS-LEVEL-TEXT" firstAttribute="bottom" secondItem="AWARDS-LEVELS" secondAttribute="bottom" relation="equal" multiplier="1" constant="-14" id="c-164" />
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="AWARDS-SUMMARY" firstAttribute="height" constant="145" id="c-140" />
+                                                    <constraint firstItem="AWARDS-FIRST-card" firstAttribute="height" constant="78" id="c-145" />
+                                                    <constraint firstItem="AWARDS-WEEK-card" firstAttribute="height" constant="78" id="c-150" />
+                                                    <constraint firstItem="AWARDS-HALFWAY-card" firstAttribute="height" constant="78" id="c-155" />
+                                                    <constraint firstItem="AWARDS-GRADUATE-card" firstAttribute="height" constant="78" id="c-160" />
+                                                    <constraint firstItem="AWARDS-LEVELS" firstAttribute="height" constant="124" id="c-165" />
+                                                </constraints>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints />
+                                        <constraints>
+                                            <constraint firstItem="stack-scroll-114" firstAttribute="top" secondItem="content-scroll-114" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-124" />
+                                            <constraint firstItem="stack-scroll-114" firstAttribute="leading" secondItem="content-scroll-114" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-125" />
+                                            <constraint firstItem="stack-scroll-114" firstAttribute="trailing" secondItem="content-scroll-114" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-126" />
+                                            <constraint firstItem="stack-scroll-114" firstAttribute="bottom" secondItem="content-scroll-114" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-127" />
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints />
+                                <constraints>
+                                    <constraint firstItem="content-scroll-114" firstAttribute="top" secondItem="scroll-114" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-119" />
+                                    <constraint firstItem="content-scroll-114" firstAttribute="leading" secondItem="scroll-114" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-120" />
+                                    <constraint firstItem="content-scroll-114" firstAttribute="trailing" secondItem="scroll-114" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-121" />
+                                    <constraint firstItem="content-scroll-114" firstAttribute="bottom" secondItem="scroll-114" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-122" />
+                                    <constraint firstItem="content-scroll-114" firstAttribute="width" secondItem="scroll-114" secondAttribute="width" relation="equal" multiplier="1" constant="0" id="c-123" />
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <constraints />
+                        <constraints>
+                            <constraint firstItem="scroll-114" firstAttribute="top" secondItem="safe-111" secondAttribute="top" relation="equal" multiplier="1" constant="0" id="c-115" />
+                            <constraint firstItem="scroll-114" firstAttribute="leading" secondItem="rootview-110" secondAttribute="leading" relation="equal" multiplier="1" constant="0" id="c-116" />
+                            <constraint firstItem="scroll-114" firstAttribute="trailing" secondItem="rootview-110" secondAttribute="trailing" relation="equal" multiplier="1" constant="0" id="c-117" />
+                            <constraint firstItem="scroll-114" firstAttribute="bottom" secondItem="rootview-110" secondAttribute="bottom" relation="equal" multiplier="1" constant="0" id="c-118" />
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Your achievements" id="navitem-112" />
+                    <connections />
+                    <connections>
+                        <outlet property="levelLabel" destination="AWARDS-LEVEL" id="out-166" />
+                        <outlet property="pointsLabel" destination="AWARDS-POINTS" id="out-167" />
+                        <outlet property="streakLabel" destination="AWARDS-STREAK" id="out-168" />
+                        <outlet property="completionLabel" destination="AWARDS-COMPLETE" id="out-169" />
+                        <outlet property="firstBadgeLabel" destination="AWARDS-FIRST" id="out-170" />
+                        <outlet property="weekBadgeLabel" destination="AWARDS-WEEK" id="out-171" />
+                        <outlet property="halfwayBadgeLabel" destination="AWARDS-HALFWAY" id="out-172" />
+                        <outlet property="completeBadgeLabel" destination="AWARDS-GRADUATE" id="out-173" />
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-113" sceneMemberID="firstResponder" />
             </objects>
         </scene>
     </scenes>
-    <resources><systemColor name="systemBackgroundColor"><color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></systemColor><systemColor name="systemGroupedBackgroundColor"><color red="0.949" green="0.949" blue="0.969" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor></resources>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+        </systemColor>
+        <systemColor name="secondarySystemGroupedBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+        </systemColor>
+        <systemColor name="labelColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+        </systemColor>
+        <systemColor name="secondarySystemGroupedBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+        </systemColor>
+    </resources>
 </document>

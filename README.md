@@ -13,10 +13,10 @@ A small UIKit learning app built in Swift for iPhone. Open `Python30Days.xcodepr
 - `URLSession` GET request to DummyJSON for a dashboard learning quote. A built-in prompt remains visible if the request fails.
 - UIKit layouts use Auto Layout and scroll views to fit different iPhone screen sizes.
 
-## Main files
+## Storyboard and source files
 
-- `Python30Days/Base.lproj/Main.storyboard` — Storyboard navigation root and dashboard entry screen.
-- `Python30Days/Views` — dashboard, lesson list, lesson activity, achievements, and shared styling.
+- `Python30Days/Base.lproj/Main.storyboard` — Navigation controller plus Dashboard, Lessons, Lesson Activity, and Achievements scenes. It also defines the responsive scroll layouts, lesson table prototype cell, quiz answer buttons, outlets, and navigation segues.
+- `Python30Days/Views` — View controllers connect storyboard outlets to course and progress data, refresh progress, and validate quiz answers.
 - `Python30Days/Resources/Lessons.json` — 30 lesson records and quiz questions.
 - `Python30Days/Services` — quote web service, local course loader, and saved progress.
 

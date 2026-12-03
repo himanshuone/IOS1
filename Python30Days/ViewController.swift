@@ -346,3 +346,10 @@ private enum AppStyle {
     static let muted = UIColor.secondaryLabel
     static let canvas = UIColor.systemGroupedBackground
 }
+
+// MARK: - App entry point (kept in this file for the starter-project layout)
+
+@main
+final class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+}
